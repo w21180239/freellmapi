@@ -251,7 +251,8 @@ function autostart(action) {
       `CreateObject("WScript.Shell").Run """${process.execPath}"" ""${OPS}"" serve start --no-build", 0, False`,
       '',
     ].join('\r\n');
-    fs.writeFileSync(AUTOSTART_VBS, vbs);
+    // WSH reads BOM-less files in the ANSI codepage, which mangles non-ASCII paths; UTF-16LE + BOM is read as Unicode.
+    fs.writeFileSync(AUTOSTART_VBS, '﻿' + vbs, 'utf16le');
     for (const e of foreignAutostart()) { removeForeign(e); log(`autostart: removed ${e.kind} entry ${e.id}`); }
     log(`autostart: on (${AUTOSTART_VBS})`);
   } else if (action === 'off') {
