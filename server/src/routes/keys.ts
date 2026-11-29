@@ -91,6 +91,7 @@ const PLATFORMS = [
   'nabh',
   'zro',
   'novai',
+  'apify',
   'varosity',
   'speechflow',
   'meldport',
