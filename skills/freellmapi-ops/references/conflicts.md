@@ -13,7 +13,7 @@ After resolving: `git add -A`, `git commit --no-edit`, rerun `node skills/freell
 | `server/src/services/catalog-sync.ts` | Keep the local ownership rule: `applyMedia`/`pruneMedia` skip `source = 'user'` rows in every media snapshot and embeddings, and the apply writes `catalog_overlap`. Port upstream changes to individual snapshot blocks into the shared helpers. Upstream's per-block `source === 'user'` skips (#2099) are already covered by the helpers: keep the local side of those hunks. |
 | `cli/src/index.ts` | Keep upstream; re-add the three fork seams: the `fork-commands.js` import, the `...FORK_HELP_LINES` help entry and the `isForkCommand` dispatch at the top of `main` (all marked `Fork-only commands`). Take upstream's `readStdin`/`promptForKey` (upstream ships the `FREELLMAPI_PROVIDER_KEY`/stdin read since #2100). Local fields in `CliOptions` and the flag checks in `main` stay next to upstream's (e.g. `--context-window`). |
 | `cli/src/keys.test.ts` | Take upstream (`git checkout --theirs`); the stdin tests are upstream's now. |
-| `server/src/lib/proxy.ts` | Keep the local `getLocalhostFetch` (npm undici fetch when Node's bundled undici is 8+, i.e. Node 26) alongside upstream changes. |
+| `server/src/lib/proxy.ts` | Take upstream. Upstream's `fetchWithDispatcher` (#2155) replaced the local `getLocalhostFetch` (Node 26 undici 8 fix); the local helper is gone. |
 | `cli/src/dashboard-models.ts` | Keep upstream; re-add the `forkAddHelp` import and spread in `modelsHelp` and the `forkAddModels(...) ?? addModels(...)` call in `runModels`. |
 
 Other conflicts: keep both behaviours. Drop a local change only when the owner says so.

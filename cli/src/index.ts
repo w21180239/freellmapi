@@ -37,6 +37,18 @@ interface CliOptions extends KeyCommandOptions {
   pace?: string;
   seed?: string;
   contextWindow?: ContextWindowChoice;
+  /** First option this CLI does not own. The launch commands forward it to
+   *  the agent with the other extra arguments; every other command rejects it. */
+  unknownOption?: string;
+}
+
+/** Commands that start an agent and forward extra arguments to it (#2180). */
+const LAUNCH_COMMANDS = new Set(['launch', 'launch-codex']);
+
+/** The arguments this CLI reads itself: everything before a bare `--`. */
+function ownArgs(argv: string[]): string[] {
+  const end = argv.indexOf('--');
+  return end < 0 ? argv : argv.slice(0, end);
 }
 
 // Commands that authenticate with the dashboard session token.
@@ -86,6 +98,12 @@ export function parseArgs(argv: string[]): { command?: string; options: CliOptio
   let command: string | undefined;
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
+    if (arg === '--') {
+      // Everything after a bare `--` is an argument, never one of our options,
+      // so `launch -- --model x` hands `--model x` to the agent.
+      options.args.push(...argv.slice(index + 1));
+      break;
+    }
     if (!arg.startsWith('-') && !command) {
       command = arg;
       continue;
@@ -94,6 +112,7 @@ export function parseArgs(argv: string[]): { command?: string; options: CliOptio
       // Collected rather than rejected here so the parser stays generic; the
       // dispatcher rejects extras for commands that take none, which keeps
       // `setup-claude typo` an error instead of a silently ignored word.
+      // The launch commands forward them to the agent.
       options.args.push(arg);
       continue;
     }
@@ -158,7 +177,12 @@ export function parseArgs(argv: string[]): { command?: string; options: CliOptio
       else options.model = value;
       continue;
     }
-    if (arg !== '--help' && arg !== '-h') throw new Error(`Unknown option: ${arg}`);
+    if (arg !== '--help' && arg !== '-h') {
+      // Kept in order with the positionals so the launch commands can forward
+      // `--sandbox workspace-write` as written; main() rejects it elsewhere.
+      options.unknownOption ??= arg;
+      options.args.push(arg);
+    }
   }
   return { command, options };
 }
@@ -361,6 +385,8 @@ function help(): string {
     '  launch            Run Claude Code with credentials injected into the child environment',
     '                    (setup-claude and launch take --context-window max|TOKENS)',
     '  launch-codex      Run Codex CLI with provider overrides and injected credentials',
+    '                    (both launch commands pass other arguments to the agent;',
+    '                    put them after -- to pass a flag this CLI also uses, e.g. --model)',
     '  list              List supported coding agents',
     '  keys              Add, list, remove, test, enable, or disable provider keys (keys --help)',
     '  models            List models of any kind, enable or disable them (models --help)',
@@ -517,7 +543,7 @@ async function launchClaude(options: CliOptions): Promise<number> {
   const env = claudeLaunchEnv(
     options, apiKey, rosters.available, process.env, os.homedir(), rosters.full,
   );
-  return runChild('claude', [], env);
+  return runChild('claude', options.args, env);
 }
 
 export function codexArgs(url: string, selected: string): string[] {
@@ -540,7 +566,8 @@ async function launchCodex(options: CliOptions): Promise<number> {
     ?? resolveLaunchModel(undefined, rosters.available, rosters.full)
   ).id;
   const env = { ...process.env, FREELLMAPI_API_KEY: apiKey };
-  const args = codexArgs(options.url, selected);
+  // The provider overrides first, then the user's arguments exactly as given.
+  const args = [...codexArgs(options.url, selected), ...options.args];
   return runChild('codex', args, env);
 }
 
@@ -573,11 +600,12 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
   // Fork-only commands (local/customizations) parse their own flags.
   if (isForkCommand(argv[0])) return runForkCommand(argv);
   const { command, options } = parseArgs(argv);
-  if (!command || command === 'help' || argv.includes('--help') || argv.includes('-h')) {
+  const own = ownArgs(argv);
+  if (!command || command === 'help' || own.includes('--help') || own.includes('-h')) {
     process.stdout.write(`${commandHelp(command)}\n`);
     return 0;
   }
-  for (const arg of argv) {
+  for (const arg of own) {
     const flag = arg.split('=', 1)[0];
     if (command !== 'keys' && ['--key', '--id'].includes(flag)) {
       throw new Error(`${flag} is only supported by keys`);
@@ -605,6 +633,12 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
       throw new Error(`${flag} is not supported by ${command}; use ${command} --help for available options`);
     }
   }
+  // Only the launch commands accept options this CLI does not know: they pass
+  // them to the agent (#2180). Everywhere else a typo stays an error.
+  const launching = LAUNCH_COMMANDS.has(command);
+  if (!launching && options.unknownOption) {
+    throw new Error(`Unknown option: ${options.unknownOption}`);
+  }
   if (command === 'keys') return runKeys(options, () => promptForKey(true));
   if (command === 'models') return runModels(options);
   if (command === 'settings') return runSettings(options);
@@ -612,11 +646,11 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
   if (command === 'status') return runStatus(options);
   if (command === 'usage') return runUsage(options);
   if (command === 'requests') return runRequests(options);
-  // `doctor` and `keys` take positional arguments. Every other
-  // one rejects them here, BEFORE dispatch — checking after the setup-* branch
-  // would let `setup-claude typo` run with the stray word silently ignored,
-  // where it used to be an error.
-  if (command !== 'doctor' && options.args.length) {
+  // `doctor` and `keys` take positional arguments, and the launch commands
+  // forward them. Every other one rejects them here, BEFORE dispatch —
+  // checking after the setup-* branch would let `setup-claude typo` run with
+  // the stray word silently ignored, where it used to be an error.
+  if (command !== 'doctor' && !launching && options.args.length) {
     throw new Error(`Unknown option: ${options.args[0]}`);
   }
   if (command === 'list') {
