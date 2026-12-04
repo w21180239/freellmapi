@@ -279,7 +279,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-If no vision-capable model is enabled in your Fallback Chain, an image request returns a clear `422` (`code: "no_vision_model"`) rather than silently dropping the image. (Image input on `/v1/responses` isn't supported yet — use `/v1/chat/completions`.)
+If no vision-capable model is enabled in your Fallback Chain, an image request returns a clear `422` (`code: "no_vision_model"`) rather than silently dropping the image. `/v1/responses` accepts images too, as `input_image` parts with an `image_url` (an https URL or a base64 data URL). A Files API `file_id` reference returns `422` (`code: "unsupported_image_input"`).
 
 ## Document attachments
 
@@ -300,9 +300,31 @@ Anthropic's `document` content blocks are accepted on `/v1/messages` when their 
 
 `POST /v1/images/generations`, `POST /v1/videos/generations`, and `POST /v1/audio/speech` route across the providers that serve media models. Images and speech also accept custom OpenAI-compatible media endpoints; video does not. Browse and toggle them on the dashboard's **Models → Image / Video / Audio** tabs.
 
-Video generation is served by two platforms — **`pollinations`** and **`huggingface`** (`VIDEO_PLATFORMS`). It accepts a JSON body with `prompt`, optional `model` (`auto` by default), and provider-dependent `duration`, `aspect_ratio`, `image`, `seed`, and `audio` options. A video job runs for minutes, so the whole surface is **bounded to a 5-minute timeout** (`VIDEO_FETCH_TIMEOUT_MS`); if the provider hasn't finished by then the request returns `504`. A client that hangs up mid-generation is detected via the socket `close` event, which aborts the work so the gateway does not keep polling (and fail over to a second provider) for a response nobody is waiting for.
+Image generation also edits images. Send an `image` field with the prompt: one string, or an array of 1 to 4 strings. Each string is a base64 image, a `data:` URL, or an `https://` URL. This is an extension of the generations endpoint. The gateway does not have OpenAI's multipart `POST /v1/images/edits`, so the OpenAI SDK's `images.edit()` does not work; send JSON to `/v1/images/generations` instead:
 
-HuggingFace models route through the **fal queue** (`router.huggingface.co/fal-ai/…`): the request is submitted as a queued job, polled every 500 ms until `COMPLETED`, and the resulting video URL is fetched and streamed back. Pollinations models are requested directly. Both return the generated video as binary MP4 data with `X-Provider` and `X-Model` response headers:
+```bash
+curl http://localhost:3001/v1/images/generations \
+  -H "Authorization: Bearer freellmapi-your-unified-key" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"make the sky orange","image":"https://example.com/photo.png","response_format":"b64_json"}'
+```
+
+- Only providers that accept a source image get an edit request: Cloudflare FLUX.2 models (up to 4 images, each 512x512 or smaller, sent as `input_image_0` to `input_image_3`) and AI Horde (1 image, sent as `source_image` with `source_processing: "img2img"`). The gateway never sends an edit to a text-to-image provider, because that provider would ignore the image.
+- The image must be PNG, JPEG or WebP. The gateway reads the type from the bytes, not from the `data:` URL or the `Content-Type` header. The limit is 8 MB for each image and 16 MB for all images together.
+- An `https://` URL is downloaded by the gateway. The URL is checked on every redirect, and loopback, private, link-local and cloud metadata addresses are refused, also when `FREEAPI_BLOCK_PRIVATE_PROVIDER_URLS` is not set. `http://` URLs are refused.
+- Errors: a bad image, a refused or failed download, or a pinned `model` that cannot edit returns `400`. When no provider that can edit has a usable key, the response is `503`.
+- `response_format` works the same for edits as for generation.
+
+Image generation accepts `response_format`, and each item in `data` always has the field you ask for:
+
+- `"b64_json"`: every item has `b64_json`. When a provider returns only a URL, the gateway downloads the image (URL check on every redirect, 16 MB limit, 60-second timeout) and encodes it. If the download fails, the next provider is tried.
+- `"url"`, or no `response_format` (the OpenAI default): every item has `url`. When a provider returns only base64, `url` is a `data:image/png;base64,...` URL (the MIME type comes from the image bytes). A provider URL is sent as it is. Provider URLs can expire, so ask for `b64_json` when you need to keep the image.
+
+The gateway does not remove a field that the provider returned. An item can have both `url` and `b64_json`; a base64 image sent as `url` makes the response approximately two times larger.
+
+Video generation is served by the platforms in `VIDEO_PLATFORMS`: **`pollinations`**, **`huggingface`**, **`novai`**, **`varosity`** and **`apify`**. It accepts a JSON body with `prompt`, optional `model` (`auto` by default), and provider-dependent `duration`, `aspect_ratio`, `image`, `seed`, and `audio` options. A video job runs for minutes, so the whole surface is **bounded to a 5-minute timeout** (`VIDEO_FETCH_TIMEOUT_MS`); if the provider hasn't finished by then the request returns `504`. A client that hangs up mid-generation is detected via the socket `close` event, which aborts the work so the gateway does not keep polling (and fail over to a second provider) for a response nobody is waiting for.
+
+HuggingFace models route through the **fal queue** (`router.huggingface.co/fal-ai/…`): the request is submitted as a queued job, polled every 500 ms until `COMPLETED`, and the resulting video URL is fetched and streamed back. Pollinations models are requested directly. The response is the generated video as binary data (MP4 by default) with `X-Provider` and `X-Model` response headers:
 
 ```bash
 curl http://localhost:3001/v1/videos/generations \
@@ -463,6 +485,7 @@ curl http://localhost:3001/v1/usage -H "Authorization: Bearer $FREELLMAPI_KEY"
 
 ```json
 {
+  "object": "usage",
   "month": "2026-10",
   "resetsAt": "2026-11-01T00:00:00.000Z",
   "requests": 152,
@@ -481,7 +504,7 @@ agent config ate the month while the rest of the pool is untouched. `requestCap`
 (`null` = unlimited); spend is **not** clamped at the cap, so a key can report
 above it — that is what trips the next request to `429`. Keys deleted since the
 month began report under platform `removed` with no caps. Only the **unified**
-proxy key may call this route; client-profile keys get `403`.
+proxy key may call this route; client-profile keys and URL tokens get `403`.
 
 ## Free-tier budget API
 
@@ -498,7 +521,7 @@ proxy key may call this route; client-profile keys get `403`.
   },
   "pools": [
     {
-      "poolKey": "google",
+      "poolKey": "google::project",
       "platform": "google",
       "memberModelIds": ["gemini-3.0-flash", "gemini-2.5-flash"],
       "modelCount": 2,
@@ -519,14 +542,14 @@ proxy key may call this route; client-profile keys get `403`.
 
 ## Backups API
 
-`GET /api/backups` lists the encrypted database snapshots the gateway has taken (scheduled or manual via `POST /api/backups`). Each backup is an SQL dump with a header carrying its **sha256 key fingerprint** — `restore` refuses a dump written under a different `ENCRYPTION_KEY` (reports `backup: <fingerprint>; server: <fingerprint>`). The on-disk layout is versioned with `DUMP_FORMAT = 1`; a dump of a different format is rejected with `409`.
+`GET /api/backups` lists the database snapshots the gateway has taken (scheduled or manual via `POST /api/backups`). Each backup is a plain SQL dump; the stored provider keys in it stay encrypted under `ENCRYPTION_KEY`. Its header carries a **sha256 key fingerprint** — `restore` refuses a dump written under a different `ENCRYPTION_KEY` (reports `backup: <fingerprint>; server: <fingerprint>`). The on-disk layout is versioned with `DUMP_FORMAT = 1`; a dump of a different format, a different schema version or a different key is rejected with `409`.
 
 ```json
 {
   "items": [
     {
       "id": 14,
-      "filename": "freellmapi-20260825-040000-enc.sql",
+      "filename": "auto-backup-20260825-040000-a1b2c3.sql",
       "filesize": 2418688,
       "isFull": true,
       "source": "scheduled",
@@ -544,8 +567,8 @@ Endpoints (all behind `requireAuth`):
 | --- | --- | --- |
 | `GET` | `/api/backups` | Paginated listing (`?page=&pageSize=`, max 200) |
 | `POST` | `/api/backups` | Create now; optional `tables` whitelist (≤ 500 names) |
-| `GET` | `/api/backups/:id/download` | Download the encrypted dump |
-| `POST` | `/api/backups/:id/restore` | Restore into the live DB (refuses mismatched key / format) |
+| `GET` | `/api/backups/:id/download` | Download the SQL dump |
+| `POST` | `/api/backups/:id/restore` | Restore into the live DB (refuses mismatched key / format / schema) |
 | `DELETE` | `/api/backups/:id` | Delete one backup |
 | `GET` | `/api/backups/tables` | Tables a dump may contain |
 | `GET` / `PUT` | `/api/backups/schedule` | Read / write the backup schedule (HH:mm, interval days, path) |
@@ -592,5 +615,6 @@ Embeddings additionally relay the upstream providers' own back-off. A provider
 that answers `429` is simply skipped for the next one in the family; only when
 every provider in the family was rate limited and each stated a `Retry-After`
 does the gateway's `429` carry one: the soonest of them, in whole seconds
-(clamped to 24h). A chain that also hit a non-rate-limit failure returns `502`
-without `Retry-After`, since waiting would not be a promise.
+(clamped to 24h). A chain that also hit a non-rate-limit failure gets no
+`Retry-After`, since waiting would not be a promise. Its status is `502`, or
+`429` when the last failure was a rate limit.
