@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // FreeLLMAPI fork operator entry. Run from anywhere: node skills/freellmapi-ops/scripts/ops.mjs <subcommand> [options]
+import './node-guard.mjs';
 import { cli } from './cli-cmd.mjs';
 import { devRestartCmd, syncUpstream, upstreamPending } from './fork-cmds.mjs';
 import { providers } from './providers.mjs';

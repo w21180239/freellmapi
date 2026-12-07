@@ -83,7 +83,9 @@ Last tool call, right before that report: `ops.mjs self-close` (prints `self-clo
 ## macOS
 
 - Data dir `~/Library/Application Support/FreeLLMAPI` (same files as `%APPDATA%\FreeLLMAPI`); port lookup via `lsof`, stop via a process-group SIGTERM.
-- Run `ops.mjs` with a Node inside `.nvmrc`'s range (Homebrew `node` may be newer than `engines` allows); `serve autostart on` pins that Node's absolute path.
+- `ops.mjs` re-execs itself under the newest `~/.nvm/versions/node/v<.nvmrc major>.*` (`node-guard.mjs`), since Homebrew `node` may be newer than `engines` allows; `serve autostart on` pins that Node's absolute path.
+- A fresh clone has only `origin`: `git remote add upstream https://github.com/tashfeenahmed/freellmapi.git` (fetch each remote separately; `git fetch origin upstream` treats `upstream` as a refspec). Fast-forward `origin/local/customizations` first, since the other machine may have merged upstream already.
+- `sync-upstream` switches `gh` to `w21180239` for the push and restores the previous account; it also restores `package-lock.json` after `npm install` (npm-version flag noise).
 - `serve autostart on` writes and bootstraps `~/Library/LaunchAgents/com.freellmapi.serve.plist` (RunAtLoad, AbandonProcessGroup, carries `NODE_EXTRA_CA_CERTS` from the calling shell for a corporate TLS proxy). Launchd output: `<data dir>/logs/launchd.log`.
 
 ## Gotchas

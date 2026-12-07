@@ -1,4 +1,5 @@
 // Fork-maintenance subcommands: sync-upstream, dev-restart.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -132,6 +133,8 @@ export async function syncUpstream(argv) {
     const r = run(cmd, args);
     if (r.code !== 0) { log(r.out.split(/\r?\n/).slice(-25).join('\n')); die(`sync-upstream: ${name} failed (output tail above)`); }
     step(name, 'ok');
+    // A different npm version rewrites lockfile flags (e.g. "peer"); the committed lockfile stays authoritative.
+    if (name === 'npm install') git('checkout', '--', 'package-lock.json');
   }
 
   const waived = [];
@@ -169,7 +172,16 @@ async function finish(flags, steps, waived, incoming = 0) {
   // Push only a fully verified run; a skipped test pass leaves it to the owner.
   if (flags['no-push'] || flags['skip-tests']) steps.push(`push: SKIPPED (${flags['no-push'] ? '--no-push' : '--skip-tests'}); run: git push origin ${BRANCH}`);
   else {
+    // Pushes over https need the fork owner's gh account; switch for the push and restore afterwards.
+    const OWNER = 'w21180239';
+    const ghUser = () => {
+      const r = spawnSync('gh', ['api', 'user', '--jq', '.login'], { encoding: 'utf8' });
+      return r.status === 0 ? r.stdout.trim() : '';
+    };
+    const prev = ghUser();
+    const switched = prev && prev !== OWNER && spawnSync('gh', ['auth', 'switch', '--user', OWNER], { encoding: 'utf8' }).status === 0;
     const p = git('push', 'origin', BRANCH);
+    if (switched) spawnSync('gh', ['auth', 'switch', '--user', prev], { encoding: 'utf8' });
     if (p.code !== 0) { log(p.out); die(`sync-upstream: git push origin ${BRANCH} failed (output above); merge, build and restart are done`); }
     steps.push(`push: origin/${BRANCH} at ${git('rev-parse', '--short', 'HEAD').stdout.trim()}`);
   }
