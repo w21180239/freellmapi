@@ -1,6 +1,6 @@
 ---
 name: freellm
-description: Use when a task can be offloaded to free models instead of spending the main model's quota - bulk summarise, classify, label, extract, translate-draft or rewrite text; a second web-search path during any web research; a probability for a yes/no, pick-one or score judgement (decision model); embeddings or rerank; generating an image; text to speech or transcribing audio; or checking FreeLLMAPI health, quota, usage or a 429 / rate-limit error.
+description: Use when a task can be offloaded to free models instead of spending the main model's quota - bulk summarise, classify, label, extract, translate-draft or rewrite text; a second web-search path during any web research; a probability for a yes/no, pick-one or score judgement (decision model); embeddings or rerank; generating an image; text to speech or transcribing audio; or checking FreeLLMAPI health or quota. Not for fork maintenance or provider-key admin (freellmapi-ops).
 ---
 
 # freellm

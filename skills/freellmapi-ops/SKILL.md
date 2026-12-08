@@ -1,6 +1,6 @@
 ---
 name: freellmapi-ops
-description: Use when maintaining the personal FreeLLMAPI fork (syncing upstream into local/customizations, merge conflicts, starting, stopping, rebuilding or autostarting the headless server) or operating it from the CLI through the local management API (provider keys, enabling or disabling models of any modality, usage and request log, settings, catalog sync, inventory, missing models, models add, test sample, 429 or "No enabled API key" errors, allowlist/blocklist).
+description: Use when maintaining the personal FreeLLMAPI fork (syncing upstream into local/customizations, merge conflicts, starting, stopping, rebuilding or autostarting the headless server) or operating it from the CLI through the local management API (provider keys, enabling or disabling models of any modality, usage and request log, settings, catalog sync, models add, "No enabled API key" errors, allowlist/blocklist). Not for offloading tasks to free models (freellm).
 ---
 
 # FreeLLMAPI ops
@@ -52,7 +52,7 @@ Everything below is `ops.mjs cli <command>`; `<command> --help` prints the optio
 1. Run `sync-upstream`. It refuses off `local/customizations`.
 2. Exit at a conflict list: resolve per [references/conflicts.md](references/conflicts.md), `git add -A`, `git commit --no-edit`, rerun `sync-upstream`. A rerun after a conflict commit builds, tests and restarts (HEAD differs from the last verified one); with nothing new since the last green run it skips straight to push in ~3 s, `--full` forces the whole pipeline.
 3. Test failures: server tests run in parallel (~35 s); each failing file gets one serial rerun and a pass there is listed as `non-blocking`, as is `proxy.test.ts > sends a *.localhost subdomain direct` (Windows DNS). A failure that survives the rerun stops the sync; fix it or ask the owner.
-4. A green run pushes `origin/local/customizations` itself (owner standing order); `--no-push` holds it.
+4. A green run pushes `origin/local/customizations` itself (owner standing order, "auto push", 2026-11-19; a request to update freellm from upstream means run `sync-upstream` to completion without asking, stopping only for merge conflicts or blocking test failures); `--no-push` holds it.
 5. New providers: the `providers` block at the end of the run lists every provider without a key (`NEW` = added upstream). Configure each one: sign up in the Orca browser with "Continue with Google" on the owner's personal Gmail (`lw21180239@gmail.com`), create the key, add it through stdin (`cli keys add <platform>`), register its models when the catalog has none (`cli models add`, ids from the adapter or its public `/v1/models`), then `freellm ask --model <platform>:<id>` until it answers. Flow details and known gates: [references/catalog.md](references/catalog.md) "Provider notes". Stop on a step only the owner can do (phone or SMS verification, payment card, captcha) and list it in the report.
 
 ## Scheduled run
@@ -64,6 +64,8 @@ Last tool call, right before that report: `ops.mjs self-close` (prints `self-clo
 ## Catalog work
 
 - Auth, endpoints, error classes, provider quirks and the research procedure: [references/catalog.md](references/catalog.md).
+- The fork is meant to run ~4 weeks ahead of the free monthly catalog permanently (owner 2026-11-18, "unlimited version"). Rows the catalog manages are left to it; what it does not manage (Premium-window providers, unlisted models/modalities) we discover, verify and write ourselves, and the fork keeps those rows from being pruned. Never answer "wait for the catalog". When a provider has keys but no rows, mine its models and insert them (API for chat, DB for media/embedding/decision if needed), then verify.
+- Allow/blocklist on top of the catalog (the catalog can also hold redundant or wrong rows; rows we deleted are not re-added): `node scripts/catalog-lists.mjs list|pin|unpin|block|unblock` in the fork. Pin self-registered media/embedding rows, block catalog rows we reject. Manual `/api/premium/sync` does NOT re-apply an unchanged catalog version; only a boot reapply or a new version runs prunes.
 - Missing-model loop: `cli inventory`, research official ids, `cli models add <file> --dry-run`, `cli models add <file>`, `cli test-sample -n 2`.
 - Triage a `test-sample` class by the table in catalog.md. `no-key` on an enabled model with a healthy key: check `enabled` (`cli inventory --platform p --list-models`), then cooldowns (`cli inventory` column).
 - Decision rules:
