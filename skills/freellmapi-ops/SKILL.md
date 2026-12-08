@@ -41,7 +41,7 @@ Everything below is `ops.mjs cli <command>`; `<command> --help` prints the optio
 | `models add <file.json> [--dry-run]` | batch add with read-back; a file naming any non-chat `modality` goes through the fork path (below) | `N added, M already present, 0 failed.` |
 | `usage [--range 24h\|7d\|30d\|all] [--top 15]` / `requests [--range 24h] [--status error] [--limit 20]` | totals plus per-provider split; recent request log | tables |
 | `settings get [name]` / `settings set <name> '<json>'` | non-secret settings (`unify`, `fusion`, `guardrails`, `output-limit`, ...); set takes the body shape `get` prints | the new value |
-| `test-sample --platform a,b\|--all [-n 2] [--pace 120] [--seed N]` | live-test random enabled models, one queue per upstream account | summary table |
+| `test-sample --platform a,b\|--all [-n 2] [--pace SECONDS] [--seed N]` | live-test random enabled models, one queue per upstream account | summary table |
 | `premium status\|sync` | fork: license and signed-catalog state; `sync` triggers a catalog sync now | `Catalog  version V, tier T, last sync <ISO>` |
 | `catalog list\|add\|block\|unblock\|claim\|release\|overlap ...` | fork: local overlay on the signed catalog for every modality (`/api/catalog/*` plus the per-kind routes) | `<verb> <kind> <platform>/<modelId>: ok` |
 
@@ -68,7 +68,7 @@ Last tool call, right before that report: `ops.mjs self-close` (prints `self-clo
 - Triage a `test-sample` class by the table in catalog.md. `no-key` on an enabled model with a healthy key: check `enabled` (`cli inventory --platform p --list-models`), then cooldowns (`cli inventory` column).
 - Decision rules:
   - Add a model only when an official source shows the exact id and free eligibility; otherwise list it as unresolved.
-  - Before a sweep over more than 100 models, set `--pace` to at least 120 (management API limit: 600/min).
+  - `--pace` is in seconds (default 2; one test per queue is sequential), so `--pace 120` makes a 60-queue sweep take two hours. The management API allows 600/min; the default 2 is enough for sweeps of any size.
   - A `banned` line means one account is gone: stop probing that provider and tell the owner; leave other queues running.
   - Two `rate-limit` results in a row stop that queue; retest after the cooldown.
 - Tokens, keys and whole key objects stay out of output and files; `ops.mjs` keeps the session token in memory (the `cli` child gets it in its env) and logs out on exit.
@@ -83,7 +83,9 @@ Last tool call, right before that report: `ops.mjs self-close` (prints `self-clo
 ## macOS
 
 - Data dir `~/Library/Application Support/FreeLLMAPI` (same files as `%APPDATA%\FreeLLMAPI`); port lookup via `lsof`, stop via a process-group SIGTERM.
-- Run `ops.mjs` with a Node inside `.nvmrc`'s range (Homebrew `node` may be newer than `engines` allows); `serve autostart on` pins that Node's absolute path.
+- `ops.mjs` re-execs itself under the newest `~/.nvm/versions/node/v<.nvmrc major>.*` (`node-guard.mjs`), since Homebrew `node` may be newer than `engines` allows; `serve autostart on` pins that Node's absolute path.
+- A fresh clone has only `origin`: `git remote add upstream https://github.com/tashfeenahmed/freellmapi.git` (fetch each remote separately; `git fetch origin upstream` treats `upstream` as a refspec). Fast-forward `origin/local/customizations` first, since the other machine may have merged upstream already.
+- `sync-upstream` switches `gh` to `w21180239` for the push and restores the previous account; it also restores `package-lock.json` after `npm install` (npm-version flag noise).
 - `serve autostart on` writes and bootstraps `~/Library/LaunchAgents/com.freellmapi.serve.plist` (RunAtLoad, AbandonProcessGroup, carries `NODE_EXTRA_CA_CERTS` from the calling shell for a corporate TLS proxy). Launchd output: `<data dir>/logs/launchd.log`.
 
 ## Gotchas
