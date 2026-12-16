@@ -49,6 +49,7 @@ it('lists Waterfall and ACLIDE in the add-key provider picker', async () => {
   expect(options).toContain('groq')
   expect(options).toContain('rime')
   expect(options).toContain('freetts')
+  expect(options).toContain('replicavox')
   expect(options).toContain('zro')
   expect(options).toContain('typecast')
   expect(options).toContain('cartesia')
