@@ -78,7 +78,7 @@ export async function runKeys(
     throw new Error('--id is only supported by keys remove, test, enable, and disable');
   }
   const platform = rawPlatform?.toLowerCase();
-  if (platform && !/^[a-z][a-z0-9_-]*$/.test(platform)) throw new Error('Invalid provider platform identifier');
+  if (platform && !/^[a-z0-9][a-z0-9_-]*$/.test(platform)) throw new Error('Invalid provider platform identifier');
   const { request } = dashboardClient(options);
 
   async function listKeys(): Promise<KeyRow[]> {
@@ -129,7 +129,7 @@ export async function runKeys(
     if (!Array.isArray(models)) throw new Error('The gateway returned an invalid model list');
     process.stdout.write('ID\tPLATFORM\tMODELS\tENABLED\tSTATUS\n');
     for (const row of rows) {
-      const provider = /^[a-z][a-z0-9_-]*$/.test(row.platform) ? row.platform : 'unknown';
+      const provider = /^[a-z0-9][a-z0-9_-]*$/.test(row.platform) ? row.platform : 'unknown';
       process.stdout.write(`${row.id}\t${provider}\t${modelCount(row, models)}\t${row.enabled ? 'enabled' : 'disabled'}\t${statusOf(row.status)}\n`);
     }
     return 0;

@@ -79,7 +79,7 @@ export async function runTestSample(options: TestSampleOptions): Promise<number>
   const pace = integer(options.pace, '--pace', 0, 600) ?? 2;
   const seed = integer(options.seed, '--seed', 0, 4294967295) ?? Math.floor(Math.random() * 4294967296);
   const platforms = options.platform?.split(',').map(p => p.trim().toLowerCase());
-  if (platforms && platforms.some(p => !/^[a-z][a-z0-9_-]*$/.test(p))) throw new Error('Invalid --platform list');
+  if (platforms && platforms.some(p => !/^[a-z0-9][a-z0-9_-]*$/.test(p))) throw new Error('Invalid --platform list');
 
   const { request } = dashboardClient(options);
   const rows = (await fetchRows(request, 'chat')).filter(r => r.enabled && (!platforms || platforms.includes(r.platform)));

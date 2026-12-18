@@ -211,7 +211,7 @@ ${modelsHelp()}`);
     ids = [...new Set(rest.map(Number))];
   }
   const platforms = options.platform?.split(',').map(p => p.trim().toLowerCase());
-  if (platforms && platforms.some(p => !/^[a-z][a-z0-9_-]*$/.test(p))) throw new Error('Invalid --platform list');
+  if (platforms && platforms.some(p => !/^[a-z0-9][a-z0-9_-]*$/.test(p))) throw new Error('Invalid --platform list');
 
   const { request } = dashboardClient(options);
   const rows = await fetchRows(request, kind);

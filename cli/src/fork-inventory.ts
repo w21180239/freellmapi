@@ -30,7 +30,7 @@ function rowsOf(value: unknown, what: string): Raw[] {
 
 function platformsOf(value: string | undefined): string[] | undefined {
   const platforms = value?.split(',').map(p => p.trim().toLowerCase());
-  if (platforms?.some(p => !/^[a-z][a-z0-9_-]*$/.test(p))) throw new Error('Invalid --platform list');
+  if (platforms?.some(p => !/^[a-z0-9][a-z0-9_-]*$/.test(p))) throw new Error('Invalid --platform list');
   return platforms;
 }
 

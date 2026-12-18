@@ -60,6 +60,11 @@ describe('inventory', () => {
     expect(JSON.parse(output)).toEqual({ platforms: [expect.objectContaining({ platform: 'cerebras', keys: 1, models: 1 })], models: [] });
   });
 
+  it('accepts a platform id that starts with a digit', async () => {
+    await main(['inventory', '--platform', '60db']);
+    expect(output).toContain('No platforms match.');
+  });
+
   it('rejects --list-models without --platform and bad platform names', async () => {
     await expect(main(['inventory', '--list-models'])).rejects.toThrow('--list-models needs --platform');
     await expect(main(['inventory', '--platform', 'Bad Name'])).rejects.toThrow('Invalid --platform list');
