@@ -94,6 +94,7 @@ const PLATFORMS = [
   'nyckel',
   'sttai',
   'meldport',
+  '60db',
   'rime',
   'typecast',
   'cartesia',
