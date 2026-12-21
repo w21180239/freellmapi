@@ -485,8 +485,13 @@ function isCatalog(value: unknown): value is Catalog {
  * Rules of engagement with user data:
  *  - metadata (name, ranks, limits, context, capabilities) tracks the catalog
  *    unless the user has an explicit local override;
- *  - catalog enabled=false force-disables (the model is dead upstream), but
- *    enabled=true never re-enables a model the user turned off themselves;
+ *  - catalog enabled=false force-disables (the model is dead upstream) when
+ *    the catalog turns it off: the row is new to this install, or the
+ *    previously applied catalog listed it enabled or not at all. A catalog
+ *    that already listed it disabled has nothing new to say, so a user who
+ *    turned it on since keeps it on (#2518), across boot re-applies and new
+ *    versions alike. enabled=true never re-enables a model the user turned
+ *    off themselves;
  *  - rows the user created (models.source = 'user': custom providers,
  *    declarative config, admin adds) are never updated, never deleted, and
  *    never adopted — on a platform:model_id collision the user row wins and
@@ -665,11 +670,52 @@ function catalogBringsNewEvidence(catalog: Catalog): boolean {
   return getSetting(SETTING_APPLIED_VERSION) !== catalog.version || getSetting(SETTING_APPLIED_TIER) !== catalog.tier;
 }
 
+/** Catalog sections that carry rows with an `enabled` flag. */
+const ENABLED_SECTIONS = [
+  'models', 'embeddings', 'transcriptionModels', 'videoModels',
+  'searchEngines', 'decisionModels', 'specialistTextModels',
+] as const;
+type EnabledSection = typeof ENABLED_SECTIONS[number];
+
+/**
+ * Rows the previously applied catalog (the cached document, still the old one
+ * while an apply runs) listed as disabled, keyed `section|platform:id`. For
+ * these the catalog's "off" is old news: the local row already went through it,
+ * so its current state is the user's own choice (#2518).
+ */
+function previouslyDisabledRows(db: Db): Set<string> {
+  const keys = new Set<string>();
+  const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(SETTING_APPLIED_JSON) as { value: string } | undefined;
+  if (!row?.value) return keys;
+  let prev: Record<string, unknown>;
+  try {
+    const parsed: unknown = JSON.parse(row.value);
+    if (!parsed || typeof parsed !== 'object') return keys;
+    prev = parsed as Record<string, unknown>;
+  } catch { return keys; }
+  for (const section of ENABLED_SECTIONS) {
+    const rows = prev[section];
+    if (!Array.isArray(rows)) continue;
+    for (const r of rows as Array<Record<string, unknown>>) {
+      const id = section === 'searchEngines' ? r?.engineId : r?.modelId;
+      if (r?.enabled === false && typeof r.platform === 'string' && typeof id === 'string') {
+        keys.add(`${section}|${r.platform}:${id}`);
+      }
+    }
+  }
+  return keys;
+}
+
 function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['counts']> {
   const counts = { updated: 0, inserted: 0, removed: 0, skippedUnknownPlatform: 0, quirks: 0 };
   // Read once: the applied-version settings are only written after this
   // transaction returns, so they cannot change underneath the loop.
   const newEvidence = catalogBringsNewEvidence(catalog);
+  // `enabled` for a row that already exists: a local disable always survives;
+  // a catalog disable wins only when it is news (see previouslyDisabledRows).
+  const prevDisabled = previouslyDisabledRows(db);
+  const keepEnabled = (section: EnabledSection, platform: string, id: string, listed: boolean, current: number) =>
+    listed || prevDisabled.has(`${section}|${platform}:${id}`) ? current : 0;
 
   const selectModel = db.prepare('SELECT id, enabled, source FROM models WHERE platform = ? AND model_id = ?');
   const updateModel = db.prepare(`
@@ -736,6 +782,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
   const overlap: CatalogOverlapEntry[] = [];
 
   const applyMedia = (
+    section: EnabledSection,
     platforms: Set<string>,
     seen: Set<string>,
     entry: { platform: string; modelId: string; enabled: boolean },
@@ -759,7 +806,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
       return;
     }
     if (row) {
-      const enabled = entry.enabled ? row.enabled : 0; // catalog disable wins; local disable wins
+      const enabled = keepEnabled(section, entry.platform, entry.modelId, entry.enabled, row.enabled);
       updateMedia.run({ ...fields, id: row.id, enabled });
       counts.updated++;
     } else {
@@ -810,7 +857,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
         // a row without one stores NULL so the adapter keeps its default.
         const mmeta: Record<string, unknown> = {};
         if (typeof m.requestStyle === 'string') mmeta.requestStyle = m.requestStyle;
-        applyMedia(MEDIA_PLATFORMS, inMediaCatalog, m, {
+        applyMedia('models', MEDIA_PLATFORMS, inMediaCatalog, m, {
           displayName: m.displayName,
           modality,
           priority: m.intelligenceRank ?? 0,
@@ -883,8 +930,8 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
         ...resolveCatalogCapabilities(m),
       };
       if (row) {
-        // Catalog disable wins (dead upstream); local disable also wins.
-        const enabled = m.enabled ? row.enabled : 0;
+        // A new catalog disable wins (dead upstream); a local choice also wins.
+        const enabled = keepEnabled('models', m.platform, m.modelId, m.enabled, row.enabled);
         updateModel.run({ ...fields, id: row.id, enabled });
         refreshModelOverrideBaselines(db, m.platform, m.modelId);
         applyModelOverrides(db, m.platform, m.modelId);
@@ -901,7 +948,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
     // the key and leave existing video rows untouched; older binaries ignore
     // the key entirely, which is why these rows must not live in models[].
     for (const m of catalog.videoModels ?? []) {
-      applyMedia(VIDEO_PLATFORMS, inVideoCatalog, m, {
+      applyMedia('videoModels', VIDEO_PLATFORMS, inVideoCatalog, m, {
         displayName: m.displayName,
         modality: 'video',
         priority: m.priority,
@@ -924,7 +971,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
         };
       }
       if (typeof e.premiumSince === 'string') meta.premiumSince = e.premiumSince;
-      applyMedia(SEARCH_ENGINE_PLATFORMS, inSearchCatalog, { platform: e.platform, modelId: e.engineId, enabled: e.enabled }, {
+      applyMedia('searchEngines', SEARCH_ENGINE_PLATFORMS, inSearchCatalog, { platform: e.platform, modelId: e.engineId, enabled: e.enabled }, {
         displayName: e.displayName,
         modality: SEARCH_MODALITY,
         priority: e.priority,
@@ -942,7 +989,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
       const row = selectMedia.get(m.platform, m.modelId) as {id:number;enabled:number;source:string}|undefined;
       if (row && row.source === 'user') continue;
       const fields = {displayName:m.displayName, modality:m.task, priority:0, quotaLabel:m.quotaLabel ?? '', metaJson:null};
-      if (row) { updateMedia.run({...fields, id:row.id, enabled:m.enabled ? row.enabled : 0}); counts.updated++; }
+      if (row) { updateMedia.run({...fields, id:row.id, enabled:keepEnabled('specialistTextModels', m.platform, m.modelId, m.enabled, row.enabled)}); counts.updated++; }
       else { insertMedia.run({...fields, platform:m.platform, modelId:m.modelId, enabled:m.enabled ? 1 : 0}); counts.inserted++; }
     }
     // A downgrade to a free snapshot lacking the registry must revoke these rows.
@@ -956,7 +1003,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
       const meta: Record<string, unknown> = {};
       if (typeof m.contextWindow === 'number') meta.contextWindow = m.contextWindow;
       if (typeof m.premiumSince === 'string') meta.premiumSince = m.premiumSince;
-      applyMedia(CATALOG_DECISION_PLATFORMS, inDecisionCatalog, m, {
+      applyMedia('decisionModels', CATALOG_DECISION_PLATFORMS, inDecisionCatalog, m, {
         displayName: m.displayName,
         modality: DECISION_MODALITY,
         priority: m.priority,
@@ -997,7 +1044,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
         continue;
       }
       if (row) {
-        const enabled = m.enabled ? row.enabled : 0; // catalog and local disables both win
+        const enabled = keepEnabled('embeddings', m.platform, m.modelId, m.enabled, row.enabled); // new catalog and local disables both win
         updateEmbedding.run({ ...fields, id: row.id, enabled });
         counts.updated++;
       } else {
@@ -1016,7 +1063,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
       if (m.subtitleFormats?.length) meta.subtitleFormats = m.subtitleFormats;
       if (typeof m.maxBytes === 'number') meta.maxBytes = m.maxBytes;
       if (typeof m.requestStyle === 'string') meta.requestStyle = m.requestStyle;
-      applyMedia(TRANSCRIPTION_PLATFORMS, inTranscriptionCatalog, m, {
+      applyMedia('transcriptionModels', TRANSCRIPTION_PLATFORMS, inTranscriptionCatalog, m, {
         displayName: m.displayName,
         modality: 'transcription',
         priority: m.priority,
