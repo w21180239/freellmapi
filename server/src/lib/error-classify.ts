@@ -692,7 +692,13 @@ export function isPaymentRequiredError(err: any): boolean {
     // Zhipu code 1113 arrives as a 429 ("余额不足或无可用资源包,请充值。"), and
     // new-api relays (Agnes) as a 403; the status alone reads as a rate limit
     // or a model gate, so the 90s bench retried an empty wallet all day.
-    || msg.includes('insufficient user quota') || msg.includes('余额不足')) return true;
+    || msg.includes('insufficient user quota') || msg.includes('余额不足')
+    // Same new-api relay family (Agnes) words an empty wallet as
+    // "用户额度不足，剩余额度: ￥0" (still HTTP 403). "余额不足" never matched it,
+    // so the 403 fell through to the transient ladder: every model behind the
+    // broke key was re-probed after ~90s instead of the key being parked for
+    // the day. Observed 2026-12-12 in the freellmapi container log.
+    || msg.includes('额度不足')) return true;
 
   const stated = msg.match(STATED_STATUS);
   const status = typeof err?.status === 'number' ? err.status : Number(stated?.[1] ?? stated?.[2]);
@@ -870,6 +876,30 @@ export function isModelAccessForbiddenError(err: any): boolean {
   // a generic "Unauthorized" (which isKeyAuthError owns), or a parameter
   // rejection must keep their current classification.
   return MODEL_ACCESS_DENIED_PHRASES.some(phrase => msg.includes(phrase));
+}
+
+/** True when a 403's text gives no reason at all: "Forbidden", "Access denied",
+ *  the bare status, or nothing (HTTP/2 has no status text). A request id, as
+ *  new-api relays append ("Forbidden. (request id: 2026...)"), is no reason. */
+export function isReasonlessForbiddenText(text: string): boolean {
+  const rest = text.toLowerCase()
+    .replace(/\(?\brequest[ _-]?id\s*[:=]\s*[\w-]+\)?/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+  return /^(?:(?:http|error|status|code|403|forbidden|access (?:denied|forbidden))(?: |$))*$/.test(rest);
+}
+
+/** A 403 with no stated reason ("API error 403: Forbidden"). It may be one
+ *  gated model or a banned key; only a streak across models can tell. Allowlist
+ *  on purpose: any other wording (a model or plan gate, a region, a wallet, an
+ *  edge block page) either has its own handling or is not about the key.
+ *  `forbiddenReason` is set by providerHttpError when the response explained
+ *  itself in a place the message does not show. A stated retry delay means a
+ *  temporary block, not a ban. */
+export function isBareForbiddenError(err: any): boolean {
+  if (err?.status !== 403 || err.forbiddenReason === true || err.retryAfterMs !== undefined) return false;
+  if (isKeyScopedFailure(err)) return false;
+  return isReasonlessForbiddenText(String(err.message ?? '').replace(/^.*?\bAPI error\b/i, ''));
 }
 
 const MODEL_ACCESS_DENIED_PHRASES = [
