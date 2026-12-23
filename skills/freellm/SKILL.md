@@ -5,6 +5,10 @@ description: Use when a task can be offloaded to free models instead of spending
 
 # freellm
 
+## Chat and embeddings go through Magpie
+
+Where Magpie runs (`magpie status`), send every chat and embedding call to its gateway, `http://127.0.0.1:3425/v1`, model `freellmapi/auto` or a pinned `freellmapi/<platform>:<model>`. Use this CLI for search, decide, image, audio, `diag` and model lookup; `freellm ask` and `freellm embed` are the fallback for a machine without Magpie.
+
 ## Overview
 
 `freellm` is a CLI over the local FreeLLMAPI router: about 1,000 free chat models from third-party providers, plus search, decision, embedding, rerank, image and audio pools. The main session stays on its own model and sends cheap, checkable side work to the free pool.
