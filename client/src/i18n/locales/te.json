@@ -74,6 +74,7 @@
     "reauthProxyTitle": "ప్రాక్సీని మార్చడానికి మీ పాస్‌వర్డ్ నమోదు చేయండి"
   },
   "common": {
+    "add": "జోడించు",
     "save": "సేవ్ చేయండి",
     "saving": "సేవ్ చేస్తోంది...",
     "cancel": "రద్దు చేయి",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "API కీ అవసరం",
     "claudeAliases": "Claude Code డిస్కవరీ అలియాస్‌లు",
     "claudeAliasesHint": "గేట్‌వే మోడల్ పికర్ కేటలాగ్‌ను జాబితా చేయగలిగేలా claude/<model> అలియాస్‌లను బహిర్గతం చేయండి.",
+    "allowedWebsitesTitle": "అనుమతించిన వెబ్‌సైట్‌లు",
+    "allowedWebsitesDesc": "ఈ వెబ్‌సైట్‌లు బ్రౌజర్ నుండి ఈ సర్వర్‌ను కాల్ చేయగలవు. వాటికి ఇప్పటికీ మీ API కీ అవసరం.",
+    "requestLimitTitle": "అభ్యర్థన పరిమితి",
+    "requestLimitDesc": "ఒక IP చిరునామా నుండి నిమిషానికి అభ్యర్థనలు. 0 అంటే పరిమితి లేదు.",
     "mcpServer": "MCP సర్వర్",
     "mcpServerHint": "ఏజెంట్ క్లయింట్‌ల కోసం /mcp ఎండ్‌పాయింట్‌ను తెరుస్తుంది. కొత్త ఇన్‌స్టాలేషన్‌లలో ఇది ఆఫ్‌లో ఉంటుంది.",
     "urlTokensTitle": "రద్దు చేయగల URL టోకెన్లు",
@@ -784,6 +789,8 @@
     "testThrottled": "ఈ మోడల్‌ని మళ్లీ పరీక్షించే ముందు దయచేసి {seconds}సె వేచి ఉండండి.",
     "noModelsForProvider": "ఈ ప్రొవైడర్ కోసం మోడల్స్ ఏవీ కాన్ఫిగర్ చేయబడలేదు.",
     "testModels": "మోడల్‌లను పరీక్షించండి",
+    "dailyRequestCapLabel": "రోజువారీ అభ్యర్థన పరిమితి",
+    "dailyTokenCapLabel": "రోజువారీ టోకెన్ పరిమితి",
     "monthlyRequestCapLabel": "నెలవారీ అభ్యర్థన పరిమితి",
     "monthlyTokenCapLabel": "నెలవారీ టోకెన్ పరిమితి",
     "capUnlimitedPlaceholder": "అపరిమితం",

@@ -74,6 +74,7 @@
     "reauthProxyTitle": "প্রক্সি পরিবর্তন করতে আপনার পাসওয়ার্ড দিন"
   },
   "common": {
+    "add": "যোগ করুন",
     "save": "সংরক্ষণ করুন",
     "saving": "সংরক্ষণ করা হচ্ছে...",
     "cancel": "বাতিল করুন",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "API কী প্রয়োজন",
     "claudeAliases": "Claude Code আবিষ্কারের অ্যালিয়াস",
     "claudeAliasesHint": "গেটওয়ের মডেল নির্বাচক যাতে ক্যাটালগ তালিকাভুক্ত করতে পারে সেজন্য claude/<model> অ্যালিয়াস উন্মুক্ত করুন।",
+    "allowedWebsitesTitle": "অনুমোদিত ওয়েবসাইট",
+    "allowedWebsitesDesc": "এই ওয়েবসাইটগুলো ব্রাউজার থেকে এই সার্ভারে কল করতে পারে। তবু তাদের আপনার API কী লাগবে।",
+    "requestLimitTitle": "অনুরোধের সীমা",
+    "requestLimitDesc": "একটি IP ঠিকানা থেকে প্রতি মিনিটে অনুরোধ। 0 মানে কোনো সীমা নেই।",
     "mcpServer": "MCP সার্ভার",
     "mcpServerHint": "এজেন্ট ক্লায়েন্টের জন্য /mcp এন্ডপয়েন্ট উন্মুক্ত করে। নতুন ইনস্টলে এটি বন্ধ থাকে।",
     "urlTokensTitle": "প্রত্যাহারযোগ্য URL টোকেন",
@@ -784,6 +789,8 @@
     "testThrottled": "এই মডেলটি আবার পরীক্ষা করার আগে অনুগ্রহ করে {seconds} সেকেন্ড অপেক্ষা করুন।",
     "noModelsForProvider": "এই প্রদানকারীর জন্য কোনো মডেল কনফিগার করা হয়নি।",
     "testModels": "মডেল পরীক্ষা করুন",
+    "dailyRequestCapLabel": "দৈনিক অনুরোধ সীমা",
+    "dailyTokenCapLabel": "দৈনিক টোকেন সীমা",
     "monthlyRequestCapLabel": "মাসিক অনুরোধ সীমা",
     "monthlyTokenCapLabel": "মাসিক টোকেন সীমা",
     "capUnlimitedPlaceholder": "সীমাহীন",

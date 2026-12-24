@@ -74,6 +74,7 @@
     "reauthProxyTitle": "برای تغییر پروکسی، رمز عبور خود را وارد کنید"
   },
   "common": {
+    "add": "افزودن",
     "save": "ذخیره کنید",
     "saving": "در حال ذخیره…",
     "cancel": "لغو کنید",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "کلید API لازم است",
     "claudeAliases": "نام های مستعار کشف Claude Code",
     "claudeAliasesHint": "نام های مستعار claude/<model> را در دسترس قرار دهید تا انتخابگر مدل دروازه بتواند کاتالوگ را فهرست کند.",
+    "allowedWebsitesTitle": "وب‌سایت‌های مجاز",
+    "allowedWebsitesDesc": "این وب‌سایت‌ها می‌توانند از مرورگر این سرور را فراخوانی کنند. همچنان به کلید API شما نیاز دارند.",
+    "requestLimitTitle": "محدودیت درخواست",
+    "requestLimitDesc": "تعداد درخواست در دقیقه از یک نشانی IP. عدد 0 یعنی بدون محدودیت.",
     "mcpServer": "سرور MCP",
     "mcpServerHint": "نقطهٔ پایانی /mcp را برای کلاینت‌های عامل باز می‌کند. نصب‌های جدید خاموش شروع می‌شوند.",
     "urlTokensTitle": "توکن های URL قابل لغو",
@@ -784,6 +789,8 @@
     "testThrottled": "لطفاً قبل از آزمایش مجدد این مدل {seconds} ثانیه صبر کنید.",
     "noModelsForProvider": "هیچ مدلی برای این ارائه‌دهنده تنظیم نشده است.",
     "testModels": "آزمایش مدل‌ها",
+    "dailyRequestCapLabel": "سقف روزانه درخواست‌ها",
+    "dailyTokenCapLabel": "سقف روزانه توکن‌ها",
     "monthlyRequestCapLabel": "سقف ماهانه درخواست‌ها",
     "monthlyTokenCapLabel": "سقف ماهانه توکن‌ها",
     "capUnlimitedPlaceholder": "نامحدود",

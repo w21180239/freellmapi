@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Enter your password to change the proxy"
   },
   "common": {
+    "add": "Add",
     "save": "Save",
     "saving": "Saving…",
     "cancel": "Cancel",
@@ -500,6 +501,10 @@
     "ollamaKeyRequired": "API key required",
     "claudeAliases": "Claude Code discovery aliases",
     "claudeAliasesHint": "Expose claude/<model> aliases so the gateway model picker can list the catalog.",
+    "allowedWebsitesTitle": "Allowed websites",
+    "allowedWebsitesDesc": "These websites can call this server from a browser. They still need your API key.",
+    "requestLimitTitle": "Request limit",
+    "requestLimitDesc": "Requests per minute from one IP address. 0 means no limit.",
     "mcpServer": "MCP server",
     "mcpServerHint": "Expose the /mcp endpoint for agent clients. New installs start with it off.",
     "urlTokensTitle": "Revocable URL tokens",
@@ -791,6 +796,8 @@
     "testThrottled": "Please wait {seconds}s before testing this model again.",
     "noModelsForProvider": "No models configured for this provider.",
     "testModels": "Test models",
+    "dailyRequestCapLabel": "Daily request cap",
+    "dailyTokenCapLabel": "Daily token cap",
     "monthlyRequestCapLabel": "Monthly request cap",
     "monthlyTokenCapLabel": "Monthly token cap",
     "capUnlimitedPlaceholder": "Unlimited",

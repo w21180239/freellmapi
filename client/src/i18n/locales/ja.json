@@ -74,6 +74,7 @@
     "reauthProxyTitle": "プロキシを変更するにはパスワードを入力してください"
   },
   "common": {
+    "add": "追加",
     "save": "保存",
     "saving": "保存中…",
     "cancel": "キャンセル",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "API キーが必要",
     "claudeAliases": "Claude Code 検出エイリアス",
     "claudeAliasesHint": "claude/<model> エイリアスを公開して、ゲートウェイのモデルピッカーがカタログを一覧表示できるようにします。",
+    "allowedWebsitesTitle": "許可するウェブサイト",
+    "allowedWebsitesDesc": "これらのウェブサイトは、ブラウザからこのサーバーを呼び出せます。その場合も API キーは必要です。",
+    "requestLimitTitle": "リクエスト上限",
+    "requestLimitDesc": "1つのIPアドレスからの1分あたりのリクエスト数。0は無制限です。",
     "mcpServer": "MCP サーバー",
     "mcpServerHint": "エージェントクライアント向けに /mcp エンドポイントを公開します。新規インストールでは既定でオフです。",
     "urlTokensTitle": "取り消し可能な URL トークン",
@@ -784,6 +789,8 @@
     "testThrottled": "再テストまで {seconds} 秒お待ちください。",
     "noModelsForProvider": "このプロバイダーにはモデルが設定されていません。",
     "testModels": "モデルをテスト",
+    "dailyRequestCapLabel": "1日のリクエスト上限",
+    "dailyTokenCapLabel": "1日のトークン上限",
     "monthlyRequestCapLabel": "月間リクエスト上限",
     "monthlyTokenCapLabel": "月間トークン上限",
     "capUnlimitedPlaceholder": "無制限",

@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Введите пароль, чтобы изменить прокси"
   },
   "common": {
+    "add": "Добавить",
     "save": "Сохранить",
     "saving": "Сохранение…",
     "cancel": "Отмена",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "Требуется API-ключ",
     "claudeAliases": "Алиасы обнаружения Claude Code",
     "claudeAliasesHint": "Публикуйте алиасы claude/<model>, чтобы селектор моделей шлюза мог отобразить каталог.",
+    "allowedWebsitesTitle": "Разрешённые сайты",
+    "allowedWebsitesDesc": "Эти сайты могут обращаться к серверу из браузера. Им всё равно нужен ваш API-ключ.",
+    "requestLimitTitle": "Лимит запросов",
+    "requestLimitDesc": "Запросов в минуту с одного IP-адреса. 0 означает без лимита.",
     "mcpServer": "Сервер MCP",
     "mcpServerHint": "Открывает эндпоинт /mcp для агентных клиентов. В новых установках он выключен.",
     "urlTokensTitle": "Отзываемые URL-токены",
@@ -784,6 +789,8 @@
     "testThrottled": "Пожалуйста, подождите {seconds}с перед повторным тестированием.",
     "noModelsForProvider": "Для этого провайдера нет настроенных моделей.",
     "testModels": "Проверить модели",
+    "dailyRequestCapLabel": "Дневной лимит запросов",
+    "dailyTokenCapLabel": "Дневной лимит токенов",
     "monthlyRequestCapLabel": "Месячный лимит запросов",
     "monthlyTokenCapLabel": "Месячный лимит токенов",
     "capUnlimitedPlaceholder": "Без ограничений",

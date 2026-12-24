@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Voer je wachtwoord in om de proxy te wijzigen"
   },
   "common": {
+    "add": "Toevoegen",
     "save": "Sla op",
     "saving": "Redden...",
     "cancel": "Annuleren",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "API-sleutel vereist",
     "claudeAliases": "Claude Code-detectiealiassen",
     "claudeAliasesHint": "Stel claude/<model>-aliassen beschikbaar zodat de modelkiezer van de gateway de catalogus kan tonen.",
+    "allowedWebsitesTitle": "Toegestane websites",
+    "allowedWebsitesDesc": "Deze websites kunnen deze server vanuit een browser aanroepen. Ze hebben nog steeds je API-sleutel nodig.",
+    "requestLimitTitle": "Verzoeklimiet",
+    "requestLimitDesc": "Verzoeken per minuut vanaf één IP-adres. 0 betekent geen limiet.",
     "mcpServer": "MCP-server",
     "mcpServerHint": "Stelt het /mcp-eindpunt beschikbaar voor agentclients. Nieuwe installaties beginnen uitgeschakeld.",
     "urlTokensTitle": "Intrekbare URL-tokens",
@@ -784,6 +789,8 @@
     "testThrottled": "Wacht {seconds}s voordat u dit model opnieuw test.",
     "noModelsForProvider": "Geen modellen geconfigureerd voor deze provider.",
     "testModels": "Modellen testen",
+    "dailyRequestCapLabel": "Dagelijkse limiet verzoeken",
+    "dailyTokenCapLabel": "Dagelijkse limiet tokens",
     "monthlyRequestCapLabel": "Maandelijke limiet verzoeken",
     "monthlyTokenCapLabel": "Maandelijke limiet tokens",
     "capUnlimitedPlaceholder": "Onbeperkt",

@@ -74,6 +74,7 @@
     "reauthProxyTitle": "ପ୍ରକ୍ସି ବଦଳାଇବାକୁ ଆପଣଙ୍କ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ"
   },
   "common": {
+    "add": "ଯୋଡନ୍ତୁ",
     "save": "ସଞ୍ଚୟ କରନ୍ତୁ",
     "saving": "ସଞ୍ଚୟ ହେଉଛି...",
     "cancel": "ବାତିଲ୍‌ କରନ୍ତୁ",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "API କୀ ଆବଶ୍ୟକ",
     "claudeAliases": "Claude Code ଆବିଷ୍କାର ଉପନାମଗୁଡ଼ିକ",
     "claudeAliasesHint": "ଗେଟୱେ ମଡେଲ ଚୟନକାରୀ କାଟାଲଗ୍ ତାଲିକାଭୁକ୍ତ କରିପାରିବା ପାଇଁ claude/<model> ଉପନାମଗୁଡ଼ିକୁ ଉପଲବ୍ଧ କରାନ୍ତୁ।",
+    "allowedWebsitesTitle": "ଅନୁମତିପ୍ରାପ୍ତ ୱେବସାଇଟ୍",
+    "allowedWebsitesDesc": "ଏହି ୱେବସାଇଟ୍‌ଗୁଡ଼ିକ ବ୍ରାଉଜରରୁ ଏହି ସର୍ଭରକୁ କଲ୍ କରିପାରିବେ। ସେମାନଙ୍କୁ ତଥାପି ଆପଣଙ୍କ API କୀ ଦରକାର।",
+    "requestLimitTitle": "ଅନୁରୋଧ ସୀମା",
+    "requestLimitDesc": "ଗୋଟିଏ IP ଠିକଣାରୁ ପ୍ରତି ମିନିଟରେ ଅନୁରୋଧ। 0 ଅର୍ଥ କୌଣସି ସୀମା ନାହିଁ।",
     "mcpServer": "MCP ସର୍ଭର",
     "mcpServerHint": "ଏଜେଣ୍ଟ କ୍ଲାଏଣ୍ଟ ପାଇଁ /mcp ଏଣ୍ଡପଏଣ୍ଟ ଖୋଲେ। ନୂଆ ଇନଷ୍ଟଲରେ ଏହା ବନ୍ଦ ଥାଏ।",
     "urlTokensTitle": "ପ୍ରତ୍ୟାହାରଯୋଗ୍ୟ URL ଟୋକେନ୍‌ଗୁଡ଼ିକ",
@@ -784,6 +789,8 @@
     "testThrottled": "ଦୟାକରି ଏହି ମଡେଲ୍ ପୁନର୍ବାର ପରୀକ୍ଷା କରିବା ପୂର୍ବରୁ {seconds}s ଅପେକ୍ଷା କରନ୍ତୁ।",
     "noModelsForProvider": "ଏହି ପ୍ରଦାନକାରୀ ପାଇଁ କୌଣସି ମଡେଲ୍ କନଫିଗର୍ ହୋଇନାହିଁ।",
     "testModels": "ମଡେଲ ପରୀକ୍ଷା କରନ୍ତୁ",
+    "dailyRequestCapLabel": "ଦୈନିକ ଅନୁରୋଧ ସୀମା",
+    "dailyTokenCapLabel": "ଦୈନିକ ଟୋକେନ୍ ସୀମା",
     "monthlyRequestCapLabel": "ମାସିକ ଅନୁରୋଧ ସୀମା",
     "monthlyTokenCapLabel": "ମାସିକ ଟୋକେନ୍ ସୀମା",
     "capUnlimitedPlaceholder": "ଅସୀମିତ",

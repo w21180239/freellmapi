@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Saisissez votre mot de passe pour modifier le proxy"
   },
   "common": {
+    "add": "Ajouter",
     "save": "Enregistrer",
     "saving": "Enregistrement…",
     "cancel": "Annuler",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "Clé API requise",
     "claudeAliases": "Alias de découverte Claude Code",
     "claudeAliasesHint": "Exposez des alias claude/<model> pour que le sélecteur de modèles de la passerelle puisse lister le catalogue.",
+    "allowedWebsitesTitle": "Sites web autorisés",
+    "allowedWebsitesDesc": "Ces sites web peuvent appeler ce serveur depuis un navigateur. Ils ont toujours besoin de votre clé API.",
+    "requestLimitTitle": "Limite de requêtes",
+    "requestLimitDesc": "Requêtes par minute depuis une adresse IP. 0 signifie sans limite.",
     "mcpServer": "Serveur MCP",
     "mcpServerHint": "Expose le point de terminaison /mcp aux clients agents. Désactivé au départ sur les nouvelles installations.",
     "urlTokensTitle": "Tokens d'URL révocables",
@@ -784,6 +789,8 @@
     "testThrottled": "Veuillez attendre {seconds}s avant de tester à nouveau ce modèle.",
     "noModelsForProvider": "Aucun modèle configuré pour ce fournisseur.",
     "testModels": "Tester les modèles",
+    "dailyRequestCapLabel": "Plafond quotidien de requêtes",
+    "dailyTokenCapLabel": "Plafond quotidien de jetons",
     "monthlyRequestCapLabel": "Plafond mensuel de requêtes",
     "monthlyTokenCapLabel": "Plafond mensuel de jetons",
     "capUnlimitedPlaceholder": "Illimité",

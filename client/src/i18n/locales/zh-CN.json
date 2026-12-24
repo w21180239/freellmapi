@@ -74,6 +74,7 @@
     "reauthProxyTitle": "输入密码以更改代理"
   },
   "common": {
+    "add": "添加",
     "save": "保存",
     "saving": "保存中…",
     "cancel": "取消",
@@ -683,6 +684,10 @@
     "ollamaKeyRequired": "需要 API 密钥",
     "claudeAliases": "Claude Code 发现别名",
     "claudeAliasesHint": "公开 claude/<model> 别名，以便网关模型选择器列出目录。",
+    "allowedWebsitesTitle": "允许的网站",
+    "allowedWebsitesDesc": "这些网站可以从浏览器调用此服务器。它们仍然需要您的 API 密钥。",
+    "requestLimitTitle": "请求限制",
+    "requestLimitDesc": "单个 IP 地址每分钟的请求数。0 表示不限制。",
     "mcpServer": "MCP 服务器",
     "mcpServerHint": "向智能体客户端开放 /mcp 端点。新安装默认关闭。",
     "urlTokensTitle": "可撤销的 URL 令牌",
@@ -784,6 +789,8 @@
     "testThrottled": "请等待 {seconds} 秒后再测试此模型。",
     "noModelsForProvider": "此提供方尚未配置任何模型。",
     "testModels": "测试模型",
+    "dailyRequestCapLabel": "每日请求上限",
+    "dailyTokenCapLabel": "每日词元上限",
     "monthlyRequestCapLabel": "每月请求上限",
     "monthlyTokenCapLabel": "每月词元上限",
     "capUnlimitedPlaceholder": "无限制",

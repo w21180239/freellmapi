@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Įveskite slaptažodį, kad pakeistumėte tarpinį serverį"
   },
   "common": {
+    "add": "Pridėti",
     "save": "Išsaugoti",
     "saving": "Gelbėti...",
     "cancel": "Atšaukti",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "Reikalingas API raktas",
     "claudeAliases": "Claude Code aptikimo aliasai",
     "claudeAliasesHint": "Atskleiskite claude/<model> aliasus, kad šliuzo modelių parinkiklis galėtų pateikti katalogą.",
+    "allowedWebsitesTitle": "Leidžiamos svetainės",
+    "allowedWebsitesDesc": "Šios svetainės gali kreiptis į šį serverį iš naršyklės. Joms vis tiek reikia jūsų API rakto.",
+    "requestLimitTitle": "Užklausų limitas",
+    "requestLimitDesc": "Užklausos per minutę iš vieno IP adreso. 0 reiškia, kad limito nėra.",
     "mcpServer": "MCP serveris",
     "mcpServerHint": "Atveria /mcp galinį tašką agentų klientams. Naujuose diegimuose iš pradžių išjungta.",
     "urlTokensTitle": "Atšaukiami URL žetonai",
@@ -784,6 +789,8 @@
     "testThrottled": "Palaukite {seconds}s prieš pakartotinai tikrindami šį modelį.",
     "noModelsForProvider": "Šiam teikėjui nėra sukonfigūruotų modelių.",
     "testModels": "Testuoti modelius",
+    "dailyRequestCapLabel": "Dienos užklausų limitas",
+    "dailyTokenCapLabel": "Dienos žetonų limitas",
     "monthlyRequestCapLabel": "Mėnesinis užklausų limitas",
     "monthlyTokenCapLabel": "Mėnesinis žetonų limitas",
     "capUnlimitedPlaceholder": "Neribota",

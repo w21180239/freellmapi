@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Shigar da kalmar sirrinka don canza proxy"
   },
   "common": {
+    "add": "Ƙara",
     "save": "Ajiye",
     "saving": "Ana ajiyewa…",
     "cancel": "Soke",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "Ana buƙatar maɓallin API",
     "claudeAliases": "Sunayen gano na Claude Code",
     "claudeAliasesHint": "Fitar da sunayen claude/<model> domin mazaɓin samfura na gateway ya iya lissafa kundin.",
+    "allowedWebsitesTitle": "Shafukan da aka yarda",
+    "allowedWebsitesDesc": "Waɗannan shafuka za su iya kiran wannan sabar daga burauza. Har yanzu suna buƙatar maɓallin API ɗinka.",
+    "requestLimitTitle": "Iyakar buƙatu",
+    "requestLimitDesc": "Buƙatu a minti ɗaya daga adireshin IP guda. 0 na nufin babu iyaka.",
     "mcpServer": "Sabar MCP",
     "mcpServerHint": "Yana buɗe ƙarshen /mcp ga abokan huldar wakilai. Sabbin shigarwa suna farawa a kashe.",
     "urlTokensTitle": "Alamomin URL masu sokewa",
@@ -784,6 +789,8 @@
     "testThrottled": "Da fatan za a jira {seconds}s kafin sake gwada wannan samfurin.",
     "noModelsForProvider": "Babu samfuran da aka saita don wannan mai ba da sabis.",
     "testModels": "Gwada samfura",
+    "dailyRequestCapLabel": "Iyakar buƙatota ta yini",
+    "dailyTokenCapLabel": "Iyakar token ta yini",
     "monthlyRequestCapLabel": "Iyakar buƙatota ta wata",
     "monthlyTokenCapLabel": "Iyakar token ta wata",
     "capUnlimitedPlaceholder": "Ba iyaka ba",

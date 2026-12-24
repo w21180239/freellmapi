@@ -74,6 +74,7 @@
     "reauthProxyTitle": "ፕሮክሲውን ለመቀየር የይለፍ ቃልዎን ያስገቡ"
   },
   "common": {
+    "add": "አክል",
     "save": "አስቀምጥ",
     "saving": "በማስቀመጥ ላይ...",
     "cancel": "ተወው",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "የAPI ቁልፍ ያስፈልጋል",
     "claudeAliases": "የClaude Code ፍለጋ ተለዋጭ ስሞች",
     "claudeAliasesHint": "የጌትዌዩ ሞዴል መራጭ ካታሎጉን መዘርዘር እንዲችል የclaude/<model> ተለዋጭ ስሞችን ይክፈቱ።",
+    "allowedWebsitesTitle": "የተፈቀዱ ድረ-ገጾች",
+    "allowedWebsitesDesc": "እነዚህ ድረ-ገጾች ይህን አገልጋይ ከአሳሽ መጥራት ይችላሉ። አሁንም የእርስዎ API ቁልፍ ያስፈልጋቸዋል።",
+    "requestLimitTitle": "የጥያቄ ገደብ",
+    "requestLimitDesc": "ከአንድ የአይፒ አድራሻ በደቂቃ የሚላኩ ጥያቄዎች። 0 ማለት ገደብ የለም።",
     "mcpServer": "MCP አገልጋይ",
     "mcpServerHint": "ለወኪል ደንበኞች የ/mcp መዳረሻን ይክፈቱ። አዲስ ተከላዎች ጠፍቶ ይጀምራሉ።",
     "urlTokensTitle": "ሊሻሩ የሚችሉ የURL ቶከኖች",
@@ -784,6 +789,8 @@
     "testThrottled": "ይህን ሞዴል እንደገና ከመሞከርዎ በፊት እባክዎ {seconds} ሰከንድ ይጠብቁ።",
     "noModelsForProvider": "ለዚህ አቅራቢ የተዋቀረ ሞዴል የለም።",
     "testModels": "ሞዴሎችን ይሞክሩ",
+    "dailyRequestCapLabel": "ዕለታዊ የጥያቄ ገደብ",
+    "dailyTokenCapLabel": "ዕለታዊ የቶከን ገደብ",
     "monthlyRequestCapLabel": "ወርሃዊ የጥያቄ ገደብ",
     "monthlyTokenCapLabel": "ወርሃዊ የቶከን ገደብ",
     "capUnlimitedPlaceholder": "ወሰን የለሽ",

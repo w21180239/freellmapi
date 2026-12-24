@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Introdu parola pentru a schimba proxy-ul"
   },
   "common": {
+    "add": "Adaugă",
     "save": "Salvează",
     "saving": "Salvând...",
     "cancel": "Anulează",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "Cheie API necesară",
     "claudeAliases": "Aliasuri de descoperire Claude Code",
     "claudeAliasesHint": "Expune aliasurile claude/<model> pentru ca selectorul de modele al gateway-ului să poată lista catalogul.",
+    "allowedWebsitesTitle": "Site-uri permise",
+    "allowedWebsitesDesc": "Aceste site-uri pot apela acest server din browser. Au nevoie în continuare de cheia ta API.",
+    "requestLimitTitle": "Limită de cereri",
+    "requestLimitDesc": "Cereri pe minut de la o adresă IP. 0 înseamnă fără limită.",
     "mcpServer": "Server MCP",
     "mcpServerHint": "Expune endpointul /mcp către clienții agent. Instalările noi pornesc dezactivate.",
     "urlTokensTitle": "Tokenuri URL revocabile",
@@ -784,6 +789,8 @@
     "testThrottled": "Așteptați {seconds}s înainte de a retesta acest model.",
     "noModelsForProvider": "Niciun model configurat pentru acest furnizor.",
     "testModels": "Testează modelele",
+    "dailyRequestCapLabel": "Limită zilnică de cereri",
+    "dailyTokenCapLabel": "Limită zilnică de tokeni",
     "monthlyRequestCapLabel": "Limită lunară de cereri",
     "monthlyTokenCapLabel": "Limită lunară de tokeni",
     "capUnlimitedPlaceholder": "Nelimitat",

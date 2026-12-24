@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Weka nenosiri lako ili kubadilisha proksi"
   },
   "common": {
+    "add": "Ongeza",
     "save": "Hifadhi",
     "saving": "Inahifadhi...",
     "cancel": "Ghairi",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "Ufunguo wa API unahitajika",
     "claudeAliases": "Lakabu za ugunduzi za Claude Code",
     "claudeAliasesHint": "Onyesha lakabu za claude/<model> ili kichaguzi cha miundo cha lango kiweze kuorodhesha katalogi.",
+    "allowedWebsitesTitle": "Tovuti zinazoruhusiwa",
+    "allowedWebsitesDesc": "Tovuti hizi zinaweza kuita seva hii kutoka kwenye kivinjari. Bado zinahitaji ufunguo wako wa API.",
+    "requestLimitTitle": "Kikomo cha maombi",
+    "requestLimitDesc": "Maombi kwa dakika kutoka anwani moja ya IP. 0 inamaanisha hakuna kikomo.",
     "mcpServer": "Seva ya MCP",
     "mcpServerHint": "Hufungua kiungo /mcp kwa wateja wa mawakala. Usakinishaji mpya huanza ukiwa umezimwa.",
     "urlTokensTitle": "Tokeni za URL zinazoweza kubatilishwa",
@@ -784,6 +789,8 @@
     "testThrottled": "Tafadhali subiri sekunde {seconds} kabla ya kujaribu muundo huu tena.",
     "noModelsForProvider": "Hakuna miundo iliyowekwa kwa mtoa huduma huyu.",
     "testModels": "Jaribu miundo",
+    "dailyRequestCapLabel": "Kikomo cha kila siku cha maombi",
+    "dailyTokenCapLabel": "Kikomo cha kila siku cha tokeni",
     "monthlyRequestCapLabel": "Kikomo cha kila mwezi cha maombi",
     "monthlyTokenCapLabel": "Kikomo cha kila mwezi cha tokeni",
     "capUnlimitedPlaceholder": "Bila kikomo",

@@ -74,6 +74,7 @@
     "reauthProxyTitle": "პროქსის შესაცვლელად შეიყვანეთ პაროლი"
   },
   "common": {
+    "add": "დამატება",
     "save": "შენახვა",
     "saving": "მიმდინარეობს შენახვა…",
     "cancel": "გაუქმება",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "საჭიროა API გასაღები",
     "claudeAliases": "Claude Code აღმოჩენის ალიასები",
     "claudeAliasesHint": "გამოაჩინეთ claude/<model> ალიასები, რომ გეითვეის მოდელის ამრჩევმა შეძლოს კატალოგის ჩამოთვლა.",
+    "allowedWebsitesTitle": "ნებადართული ვებსაიტები",
+    "allowedWebsitesDesc": "ამ ვებსაიტებს შეუძლიათ სერვერის გამოძახება ბრაუზერიდან. მათ მაინც სჭირდებათ თქვენი API გასაღები.",
+    "requestLimitTitle": "მოთხოვნების ლიმიტი",
+    "requestLimitDesc": "მოთხოვნები წუთში ერთი IP მისამართიდან. 0 ნიშნავს ლიმიტის გარეშე.",
     "mcpServer": "MCP სერვერი",
     "mcpServerHint": "აქვეყნებს /mcp წერტილს აგენტური კლიენტებისთვის. ახალ ინსტალაციებზე თავიდან გამორთულია.",
     "urlTokensTitle": "გაუქმებადი URL ტოკენები",
@@ -784,6 +789,8 @@
     "testThrottled": "გთხოვთ მოიცადოთ {seconds}წმ ამ მოდელის ხელახლა შემოწმებამდე.",
     "noModelsForProvider": "ამ პროვაიდერისთვის მოდელები არ არის კონფიგურირებული.",
     "testModels": "მოდელების ტესტირება",
+    "dailyRequestCapLabel": "დღიური მოთხოვნების ლიმიტი",
+    "dailyTokenCapLabel": "დღიური ტოკენების ლიმიტი",
     "monthlyRequestCapLabel": "თვიური მოთხოვნების ლიმიტი",
     "monthlyTokenCapLabel": "თვიური ტოკენების ლიმიტი",
     "capUnlimitedPlaceholder": "შეუზღუდავი",

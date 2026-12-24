@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Wpisz hasło, aby zmienić serwer proxy"
   },
   "common": {
+    "add": "Dodaj",
     "save": "Zapisz",
     "saving": "Zapisuję…",
     "cancel": "Anuluj",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "Wymagany klucz API",
     "claudeAliases": "Aliasy wykrywania Claude Code",
     "claudeAliasesHint": "Udostępnij aliasy claude/<model>, aby selektor modeli bramy mógł wyświetlić katalog.",
+    "allowedWebsitesTitle": "Dozwolone witryny",
+    "allowedWebsitesDesc": "Te witryny mogą wywoływać ten serwer z przeglądarki. Nadal potrzebują Twojego klucza API.",
+    "requestLimitTitle": "Limit żądań",
+    "requestLimitDesc": "Żądania na minutę z jednego adresu IP. 0 oznacza brak limitu.",
     "mcpServer": "Serwer MCP",
     "mcpServerHint": "Udostępnia punkt końcowy /mcp klientom agentowym. Nowe instalacje startują z wyłączonym.",
     "urlTokensTitle": "Odwoływalne tokeny URL",
@@ -784,6 +789,8 @@
     "testThrottled": "Odczekaj {seconds}s przed ponownym testem tego modelu.",
     "noModelsForProvider": "Brak skonfigurowanych modeli dla tego dostawcy.",
     "testModels": "Testuj modele",
+    "dailyRequestCapLabel": "Dzienny limit żądań",
+    "dailyTokenCapLabel": "Dzienny limit tokenów",
     "monthlyRequestCapLabel": "Miesięczny limit żądań",
     "monthlyTokenCapLabel": "Miesięczny limit tokenów",
     "capUnlimitedPlaceholder": "Bez limitu",

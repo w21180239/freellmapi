@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Na zmenu proxy zadajte svoje heslo"
   },
   "common": {
+    "add": "Pridať",
     "save": "Uložiť",
     "saving": "Ukladanie...",
     "cancel": "Zrušiť",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "Vyžaduje sa API kľúč",
     "claudeAliases": "Aliasy zisťovania Claude Code",
     "claudeAliasesHint": "Sprístupnite aliasy claude/<model>, aby výber modelov brány mohol zobraziť katalóg.",
+    "allowedWebsitesTitle": "Povolené weby",
+    "allowedWebsitesDesc": "Tieto weby môžu volať tento server z prehliadača. Stále potrebujú váš kľúč API.",
+    "requestLimitTitle": "Limit požiadaviek",
+    "requestLimitDesc": "Počet požiadaviek za minútu z jednej IP adresy. 0 znamená bez limitu.",
     "mcpServer": "Server MCP",
     "mcpServerHint": "Sprístupní endpoint /mcp agentným klientom. Nové inštalácie začínajú vypnuté.",
     "urlTokensTitle": "Odvolateľné URL tokeny",
@@ -784,6 +789,8 @@
     "testThrottled": "Pred ďalším testom tohto modelu počkajte {seconds}s.",
     "noModelsForProvider": "Pre tohto poskytovateľa nie sú nakonfigurované žiadne modely.",
     "testModels": "Otestovať modely",
+    "dailyRequestCapLabel": "Denný limit požiadaviek",
+    "dailyTokenCapLabel": "Denný limit tokenov",
     "monthlyRequestCapLabel": "Mesačný limit požiadaviek",
     "monthlyTokenCapLabel": "Mesačný limit tokenov",
     "capUnlimitedPlaceholder": "Neobmedzene",

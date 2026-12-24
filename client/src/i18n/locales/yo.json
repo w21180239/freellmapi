@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Tẹ ọ̀rọ̀ aṣínà rẹ láti yí proxy padà"
   },
   "common": {
+    "add": "Fi kun",
     "save": "Fipamọ",
     "saving": "Nfipamọ…",
     "cancel": "Fagilee",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "A nilo bọtini API",
     "claudeAliases": "Awọn inagijẹ wiwa Claude Code",
     "claudeAliasesHint": "Fi awọn inagijẹ claude/<model> han ki oluyan awoṣe ẹnu-ọna le ṣe atokọ katalogu naa.",
+    "allowedWebsitesTitle": "Àwọn ojúlé wẹ́ẹ̀bù tí a gbà láàyè",
+    "allowedWebsitesDesc": "Àwọn ojúlé wẹ́ẹ̀bù yìí lè pe sáfà yìí láti aṣàwákiri. Wọ́n ṣì nílò kọ́kọ́rọ́ API rẹ.",
+    "requestLimitTitle": "Ààlà ìbéèrè",
+    "requestLimitDesc": "Iye ìbéèrè ní ìṣẹ́jú kan láti àdírẹ́sì IP kan. 0 túmọ̀ sí pé kò sí ààlà.",
     "mcpServer": "Olupin MCP",
     "mcpServerHint": "Ó ń ṣí ojú-òpin /mcp fún àwọn oníbàárà aṣojú. Àwọn fifi-sori tuntun máa ń bẹ̀rẹ̀ ní pípa.",
     "urlTokensTitle": "Awọn tokini URL ti a le fagile",
@@ -784,6 +789,8 @@
     "testThrottled": "Jọwọ duro fun iṣẹju-aaya {seconds} ki o to tun awoṣe yii ṣe idanwo.",
     "noModelsForProvider": "Ko si awọn awoṣe ti a tunto fun olupese yii.",
     "testModels": "Ṣàdánwò àwọn àwòṣe",
+    "dailyRequestCapLabel": "Òpín ìbéèrè ojoojúmọ́",
+    "dailyTokenCapLabel": "Òpín token ojoojúmọ́",
     "monthlyRequestCapLabel": "Òpín ìbéèrè oṣooṣù",
     "monthlyTokenCapLabel": "Òpín token oṣooṣù",
     "capUnlimitedPlaceholder": "Kò ní òpín",

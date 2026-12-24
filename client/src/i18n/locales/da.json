@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Indtast din adgangskode for at ændre proxyen"
   },
   "common": {
+    "add": "Tilføj",
     "save": "Gem",
     "saving": "At redde...",
     "cancel": "Annuller",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "API-nøgle påkrævet",
     "claudeAliases": "Claude Code-opdagelsesaliasser",
     "claudeAliasesHint": "Eksponér claude/<model>-aliasser, så gatewayens modelvælger kan vise kataloget.",
+    "allowedWebsitesTitle": "Tilladte websteder",
+    "allowedWebsitesDesc": "Disse websteder kan kalde serveren fra en browser. De skal stadig bruge din API-nøgle.",
+    "requestLimitTitle": "Grænse for anmodninger",
+    "requestLimitDesc": "Anmodninger pr. minut fra én IP-adresse. 0 betyder ingen grænse.",
     "mcpServer": "MCP-server",
     "mcpServerHint": "Eksponerer /mcp-endpointet for agentklienter. Nye installationer starter slået fra.",
     "urlTokensTitle": "Tilbagekaldelige URL-tokens",
@@ -784,6 +789,8 @@
     "testThrottled": "Vent venligst {seconds}s, før du tester denne model igen.",
     "noModelsForProvider": "Ingen modeller konfigureret for denne udbyder.",
     "testModels": "Test modeller",
+    "dailyRequestCapLabel": "Daglig grænse for anmodninger",
+    "dailyTokenCapLabel": "Daglig grænse for tokens",
     "monthlyRequestCapLabel": "Månedlig grænse for anmodninger",
     "monthlyTokenCapLabel": "Månedlig grænse for tokens",
     "capUnlimitedPlaceholder": "Ubegrænset",

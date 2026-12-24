@@ -74,6 +74,7 @@
     "reauthProxyTitle": "Proksini dəyişmək üçün şifrənizi daxil edin"
   },
   "common": {
+    "add": "Əlavə et",
     "save": "Xilas et",
     "saving": "Qurtarmaq...",
     "cancel": "Ləğv etmək",
@@ -669,6 +670,10 @@
     "ollamaKeyRequired": "API açarı tələb olunur",
     "claudeAliases": "Claude Code aşkarlama aliasları",
     "claudeAliasesHint": "Şlüzün model seçicisi kataloqu göstərə bilsin deyə claude/<model> aliaslarını açın.",
+    "allowedWebsitesTitle": "İcazə verilən saytlar",
+    "allowedWebsitesDesc": "Bu saytlar serverə brauzerdən müraciət edə bilər. Onlara yenə də API açarınız lazımdır.",
+    "requestLimitTitle": "Sorğu limiti",
+    "requestLimitDesc": "Bir IP ünvanından dəqiqədə sorğu sayı. 0 limit yoxdur deməkdir.",
     "mcpServer": "MCP serveri",
     "mcpServerHint": "/mcp son nöqtəsini agent klientlərinə açır. Yeni quraşdırmalar sönülü başlayır.",
     "urlTokensTitle": "Ləğv edilə bilən URL tokenləri",
@@ -784,6 +789,8 @@
     "testThrottled": "Bu modeli yenidən sınaqdan keçirməzdən əvvəl {seconds} san gözləyin.",
     "noModelsForProvider": "Bu təminatçı üçün heç bir model tənzimlənməyib.",
     "testModels": "Modelləri test et",
+    "dailyRequestCapLabel": "Gündəlik sorğu limiti",
+    "dailyTokenCapLabel": "Gündəlik token limiti",
     "monthlyRequestCapLabel": "Aylıq sorğu limiti",
     "monthlyTokenCapLabel": "Aylıq token limiti",
     "capUnlimitedPlaceholder": "Limitsiz",
