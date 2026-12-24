@@ -5,7 +5,7 @@ After resolving: `git add -A`, `git commit --no-edit`, rerun `node skills/freell
 
 | File | Resolution |
 |------|-----------|
-| `client/src/components/keys/shared.tsx` | Take upstream's new providers and URL fixes. Remove `hidden: true` from aclide, speka, cerebras, clod, waterfall, mistral, ainative, and remove the jamai line (local un-hide). A new upstream `hidden: true` can merge silently; `sync-upstream` greps for it after every merge and stops. |
+| `client/src/components/keys/shared.tsx` | Take upstream's new providers and URL fixes. Remove `hidden: true` from aclide, speka, cerebras, clod, waterfall, mistral, ainative, and remove the jamai line (local un-hide). A provider upstream deletes next to an un-hidden line (logfare, #2615) goes away: keep only the un-hidden line. A new upstream `hidden: true` can merge silently; `sync-upstream` greps for it after every merge and stops. |
 | `client/src/components/keys/provider-visibility.test.tsx` | Keep the local version (asserts aclide and waterfall stay pickable). |
 | `server/src/routes/keys.ts` | Keep the local `UNLISTED_PLATFORMS` set (superset of upstream's aclide and waterfall). |
 | `server/src/routes/models.ts` | Keep the `isSearchPlatform` import and upstream's imports. The local `/:id/test` redirect message keeps the phrase "does not support chat" (an upstream test asserts it). |
