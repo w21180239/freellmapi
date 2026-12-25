@@ -43,6 +43,15 @@ it.each(['aclide', 'waterfall'])('keeps %s pickable for new keys in the local fo
   expect(LISTED_PLATFORMS.some(p => p.value === 'clod')).toBe(true)
 })
 
+it('does not advertise a free tier for AINative (#2019)', () => {
+  expect(PLATFORMS.find(p => p.value === 'ainative')?.label).toMatch(/paid/i)
+  expect(PLATFORMS.find(p => p.value === 'ainative')?.label).not.toMatch(/free/i)
+})
+
+it.each(['iteracompute', 'speka', 'qianfan'])('does not promise free use for %s (#2617, #2619, #2620)', platform => {
+  expect(PLATFORMS.find(p => p.value === platform)?.label).not.toMatch(/free (tokens|ernie|models)|monthly/i)
+})
+
 it('lists Waterfall and ACLIDE in the add-key provider picker', async () => {
   await mount(<AddKeyForm onSuccess={() => {}} />)
   const options = [...container.querySelectorAll('option')].map(option => option.value)
