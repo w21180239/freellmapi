@@ -173,7 +173,7 @@ async function finish(flags, steps, waived, incoming = 0) {
   if (flags['no-push'] || flags['skip-tests']) steps.push(`push: SKIPPED (${flags['no-push'] ? '--no-push' : '--skip-tests'}); run: git push origin ${BRANCH}`);
   else {
     // Pushes over https need the fork owner's gh account; switch for the push and restore afterwards.
-    const OWNER = 'w21180239';
+    const OWNER = 'PettingFishV';
     const ghUser = () => {
       const r = spawnSync('gh', ['api', 'user', '--jq', '.login'], { encoding: 'utf8' });
       return r.status === 0 ? r.stdout.trim() : '';
